@@ -1,5 +1,4 @@
 import pytest
-from datetime import date
 from datetime import date, timedelta
 from core.expense import Expense
 from core.domain_error import (
