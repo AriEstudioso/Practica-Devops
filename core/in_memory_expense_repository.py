@@ -25,7 +25,6 @@ class InMemoryExpenseRepository(ExpenseRepository):
             if expense_id == self._expenses[i].id:
                 del self._expenses[i]
                 return
-        
 
     def get_by_id(self, expense_id: int) -> Expense | None:
         return next(

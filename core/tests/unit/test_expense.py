@@ -5,7 +5,7 @@ from core.expense import Expense
 from core.domain_error import (
     EmptyTitleError,
     InvalidAmountError,
-    InvalidExpenseDateError
+    InvalidExpenseDateError,
 )
 
 
@@ -44,9 +44,8 @@ def test_negative_amount_raises_error():
             title="Cena",
             amount=-5,
             description="Pizza",
-            expense_date=date.today()
+            expense_date=date.today(),
         )
-    
 
 
 def test_future_date_raises_error():
@@ -67,6 +66,5 @@ def test_future_date_raises_error():
             title="Cena",
             amount=15,
             description="Pizza",
-            expense_date=date.today() + timedelta(days=1)
+            expense_date=date.today() + timedelta(days=1),
         )
-    

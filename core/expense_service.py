@@ -77,9 +77,6 @@ class ExpenseService:
 
         return sum(expense.amount for expense in expenses)
 
-
-
-
     def total_by_month(self) -> dict[str, float]:
         totals = defaultdict(float)
 
