@@ -2,6 +2,8 @@ from datetime import date
 from collections import defaultdict
 from core.expense import Expense
 import abc
+from typing import Optional
+from typing import Dict
 
 
 class ExpenseRepository(abc.ABC):
@@ -28,7 +30,7 @@ class ExpenseService:
         title: str,
         amount: float,
         description: str = "",
-        expense_date: date = None,
+        expense_date: Optional[date] = None,
     ) -> Expense:
         if expense_date is None:
             expense_date = date.today()
@@ -78,7 +80,7 @@ class ExpenseService:
         return sum(expense.amount for expense in expenses)
 
     def total_by_month(self) -> dict[str, float]:
-        totals = defaultdict(float)
+        totals: Dict[str, float] = defaultdict(float)
 
         for expense in self._repository.list_all():
             key = expense.expense_date.strftime("%Y-%m")
