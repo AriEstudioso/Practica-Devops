@@ -16,14 +16,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install uv
-        run: pip install uv
-
       - name: Install dependencies
-        run: uv pip install -e .
-
-      - name: Install ruff and mypy
-        run: uv pip install ruff mypy pytest pytest-bdd
+        run: |
+          pip install pytest pytest-bdd ruff mypy
 
       - name: Ruff format
         run: ruff format --check .
